@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment | Spark Beauty Care Nashik</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Book a beauty, hair, or bridal appointment at Spark Beauty Care, Nashik Road. Fast and easy online scheduling, confirmed instantly via WhatsApp.">
+  <meta name="keywords" content="beauty salon appointment Nashik, book beauty parlour Nashik Road, online booking beauty parlour Laxman Nagar">
+  <meta name="author" content="Spark Beauty Care">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    .booking-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      background-color: var(--bg-white);
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 40px;
+      border: 1px solid rgba(197, 168, 128, 0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(110, 100, 98, 0.2);
+      border-radius: var(--border-radius-sm);
+      background-color: var(--secondary-color);
+      color: var(--text-dark);
+      transition: var(--transition);
+      outline: none;
+    }
+    
+    .form-control:focus {
+      border-color: var(--accent-gold);
+      background-color: var(--bg-white);
+      box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.15);
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+    
+    /* Confirmation Success State */
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #d4edda;
+      color: #155724;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px auto;
+    }
+    
+    .success-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+    
+    .success-card h2 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      color: #155724;
+    }
+    
+    .success-card p {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .booking-wrapper {
+        padding: 30px 20px;
+      }
+      .booking-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">SPARK</span>
+      </a>
+      
+      <!-- Toggle for mobile -->
+      <button class="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html" class="active">Book Appointment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-cta">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-page">
+    <div class="container">
+      <h1 class="animate-slide-up">Book An Appointment</h1>
+      <p class="animate-fade-in" style="animation-delay: 0.2s;">Secure your slot today. We will redirect you to WhatsApp to complete your booking instantly.</p>
+    </div>
+  </section>
+
+  <!-- Booking Form Section -->
+  <section class="section-padding" style="background-color: var(--secondary-color);">
+    <div class="container">
+      <div class="booking-wrapper">
+        
+        <!-- Form Container -->
+        <form id="appointment-form" class="animate-fade-in">
+          
+          <div class="form-group">
+            <label for="full-name">Full Name *</label>
+            <input type="text" id="full-name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone-number">Phone / WhatsApp Number *</label>
+            <input type="tel" id="phone-number" class="form-control" placeholder="Enter your 10-digit mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" required>
+          </div>
+
+          <div class="form-group">
+            <label for="service-select">Select Service *</label>
+            <select id="service-select" class="form-control" required>
+              <option value="" disabled selected>Choose a beauty service...</option>
+              <optgroup label="Hair Care">
+                <option value="Hair Cut & Styling">Hair Cut & Styling (₹350)</option>
+                <option value="L'Oreal Hair Spa">L'Oreal Hair Spa (₹700)</option>
+                <option value="Global Hair Color">Global Hair Color (₹1,800+)</option>
+                <option value="Pro-Keratin Treatment">Pro-Keratin Treatment (₹3,500+)</option>
+              </optgroup>
+              <optgroup label="Facials & Skin Care">
+                <option value="O3+ Bridal Glow Facial">O3+ Bridal Glow Facial (₹1,500)</option>
+                <option value="Lotus Herbal Clean-Up">Lotus Herbal Clean-Up (₹800)</option>
+                <option value="Hydrating Fruit Facial">Hydrating Fruit Facial (₹600)</option>
+              </optgroup>
+              <optgroup label="Makeup Art">
+                <option value="HD Party Makeup">HD Party Makeup (₹2,500)</option>
+                <option value="Engagement Glam Makeup">Engagement Glam Makeup (₹4,500)</option>
+              </optgroup>
+              <optgroup label="Waxing & Threading">
+                <option value="Full Body Rica Waxing">Full Body Rica Waxing (₹1,200)</option>
+                <option value="Threading (Eyebrows & Lip)">Threading (Eyebrows & Lip) (₹80)</option>
+              </optgroup>
+              <optgroup label="Nail Care">
+                <option value="Gel Nail Extensions">Gel Nail Extensions (₹1,200)</option>
+                <option value="Organic Spa Pedicure">Organic Spa Pedicure (₹500)</option>
+              </optgroup>
+              <optgroup label="Bridal Special">
+                <option value="Premium HD Bridal Makeup">Premium HD Bridal Makeup (₹8,000)</option>
+                <option value="Spark Royal Pre-Bridal Package">Spark Royal Pre-Bridal Package (₹12,500)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="booking-grid">
+            <div class="form-group">
+              <label for="book-date">Preferred Date *</label>
+              <input type="date" id="book-date" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="book-time">Preferred Time Slot *</label>
+              <select id="book-time" class="form-control" required>
+                <option value="" disabled selected>Select slot...</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="01:00 PM">01:00 PM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="05:00 PM">05:00 PM</option>
+                <option value="06:00 PM">06:00 PM</option>
+                <option value="07:00 PM">07:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Special Requests / Notes (Optional)</label>
+            <textarea id="notes" class="form-control" placeholder="Tell us about skin/hair types, allergies, or any details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp submit-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 4px; vertical-align: middle;"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            Confirm & Book via WhatsApp
+          </button>
+        </form>
+
+        <!-- Success Message State -->
+        <div id="booking-success" class="success-card">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2>Booking Sent!</h2>
+          <p>
+            Thank you, <strong id="success-client-name">Client</strong>! Your booking details have been successfully formatted. <br>
+            Please check your WhatsApp window to hit "Send". We will verify scheduling slots and respond to you immediately.
+          </p>
+          <div style="display: flex; justify-content: center; gap: 16px;">
+            <a href="index.html" class="btn btn-secondary">Go to Homepage</a>
+            <button id="rebook-btn" class="btn btn-outline btn-sm">Edit Booking</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo">SPARK <span>BEAUTY CARE</span></a>
+          <p>Your premier beauty destination in Nashik Road. We provide premium makeups, styling, and care therapies using international quality brands.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon js-config-insta" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon js-config-wa-link" target="_blank" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Bridal Packages</a></li>
+            <li><a href="services.html">Facial & Skin Care</a></li>
+            <li><a href="services.html">Haircuts & Coloring</a></li>
+            <li><a href="services.html">Manicure & Pedicure</a></li>
+            <li><a href="services.html">Waxing & Threading</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Address</p>
+              <span class="js-config-address" style="font-size: 0.85rem; line-height: 1.5; display: block;">Near Jail Road, Laxman Nagar, Nashik Road</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Phone / WhatsApp</p>
+              <a href="#" class="js-config-phone" style="font-size: 0.9rem; color: var(--primary-color);">+91 87938 23592</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.9V7h1.5v5.25l3.85 2.3-.66 1.33z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Opening Hours</p>
+              <span class="js-config-hours" style="font-size: 0.85rem;">10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spark Beauty Care. All Rights Reserved. Created with ❤️ in Nashik.</p>
+        <p style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  
+  <!-- Booking specific JS logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set minimum date picker to today
+      const dateInput = document.getElementById('book-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;
+      }
+
+      // Check if we navigated from the Services page with a service pre-selected in URL hash
+      const hash = window.location.hash;
+      if (hash) {
+        const preselectedService = decodeURIComponent(hash.substring(1));
+        const select = document.getElementById('service-select');
+        if (select) {
+          for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === preselectedService) {
+              select.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+
+      const form = document.getElementById('appointment-form');
+      const successCard = document.getElementById('booking-success');
+      const rebookBtn = document.getElementById('rebook-btn');
+
+      if (form && successCard) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          // Collect form values
+          const name = document.getElementById('full-name').value.trim();
+          const phone = document.getElementById('phone-number').value.trim();
+          const service = document.getElementById('service-select').value;
+          const date = document.getElementById('book-date').value;
+          const time = document.getElementById('book-time').value;
+          const notes = document.getElementById('notes').value.trim();
+
+          // Compile WhatsApp Message
+          const greeting = `Hello Spark Beauty Care! I would like to book a salon appointment.`;
+          const details = `
+*Appointment Details:*
+- *Name:* ${name}
+- *Phone:* ${phone}
+- *Service:* ${service}
+- *Preferred Date:* ${date}
+- *Preferred Time:* ${time}
+${notes ? `- *Special Requests:* ${notes}` : ''}
+
+Please confirm if this slot is available. Thank you!`;
+
+          const fullMsg = `${greeting}\n${details}`;
+
+          // WhatsApp wa.me API link trigger
+          // SALON_CONFIG is defined in main.js
+          const waUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(fullMsg)}`;
+
+          // Show confirmation UI
+          document.getElementById('success-client-name').textContent = name;
+          form.style.display = 'none';
+          successCard.style.display = 'block';
+
+          // Open WhatsApp link in a new tab/window
+          window.open(waUrl, '_blank');
+        });
+      }
+
+      if (rebookBtn && form && successCard) {
+        rebookBtn.addEventListener('click', () => {
+          // Allow editing details
+          successCard.style.display = 'none';
+          form.style.display = 'block';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

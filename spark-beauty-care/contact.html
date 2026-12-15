@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Spark Beauty Care Nashik</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Get directions to Spark Beauty Care in Laxman Nagar, Jail Road, Nashik Road. View phone numbers, opening hours, and embedded Google Map coordinates.">
+  <meta name="keywords" content="beauty parlour contact number Nashik Road, directions to beauty salon Laxman Nagar Nashik, maps location Spark Beauty Care Nashik">
+  <meta name="author" content="Spark Beauty Care">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+    }
+    
+    .contact-info-card {
+      background-color: var(--bg-white);
+      padding: 40px;
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(197, 168, 128, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    
+    .contact-detail-item {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .contact-icon-wrapper {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--bg-blush-light);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .contact-icon-wrapper svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+    
+    .contact-detail-text h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    
+    .contact-detail-text p, .contact-detail-text a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    
+    .contact-detail-text a:hover {
+      color: var(--accent-gold);
+    }
+    
+    .contact-form-card {
+      background-color: var(--bg-white);
+      padding: 40px;
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(197, 168, 128, 0.08);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      border: 1px solid rgba(110, 100, 98, 0.2);
+      border-radius: var(--border-radius-sm);
+      background-color: var(--secondary-color);
+      color: var(--text-dark);
+      transition: var(--transition);
+      outline: none;
+    }
+    
+    .form-control:focus {
+      border-color: var(--accent-gold);
+      background-color: var(--bg-white);
+      box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.12);
+    }
+    
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    .map-container {
+      margin-top: 60px;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(197, 168, 128, 0.1);
+      height: 450px;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    
+    @media (max-width: 991px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">SPARK</span>
+      </a>
+      
+      <!-- Toggle for mobile -->
+      <button class="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book Appointment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-cta">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-page">
+    <div class="container">
+      <h1 class="animate-slide-up">Contact Us</h1>
+      <p class="animate-fade-in" style="animation-delay: 0.2s;">Have queries? Want to book offline? Drop us a message or find our location in Nashik Road.</p>
+    </div>
+  </section>
+
+  <!-- Contact Body Section -->
+  <section class="section-padding" style="background-color: var(--secondary-color);">
+    <div class="container">
+      
+      <div class="contact-grid">
+        
+        <!-- Contact Details Left -->
+        <div class="contact-info-card animate-fade-in">
+          
+          <div class="contact-detail-item">
+            <div class="contact-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <h3>Address</h3>
+              <p class="js-config-address">XRFH+MH5, Yashobumi Soc., Dada Bhau Nagar, Laxman Nagar, Lokhande Mala Upnagar, Jail Rd, Nashik Road, Nashik, Maharashtra 422101, India</p>
+              <span style="font-size: 0.85rem; color: var(--accent-gold-hover); margin-top: 4px; display: block; font-weight: 500;">Landmark: Near Jail Road, Laxman Nagar</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-wrapper">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <h3>Phone / Call</h3>
+              <a href="tel:+918793823592" class="js-config-phone">+91 87938 23592</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-wrapper">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <h3>Instagram</h3>
+              <a href="#" class="js-config-insta" target="_blank">@sparkbeauty_care</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-wrapper">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="contact-detail-text">
+              <h3>Opening Hours</h3>
+              <p class="js-config-hours">10:00 AM – 8:00 PM (All days)</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form Right -->
+        <div class="contact-form-card animate-slide-up" style="animation-delay: 0.2s;">
+          <h2 style="font-size: 1.6rem; margin-bottom: 24px; font-weight: 600;">Send Us an Inquiry</h2>
+          
+          <form id="inquiry-form">
+            <div class="form-group">
+              <label for="inquiry-name">Full Name</label>
+              <input type="text" id="inquiry-name" class="form-control" placeholder="Your name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry-phone">Phone / WhatsApp</label>
+              <input type="tel" id="inquiry-phone" class="form-control" placeholder="Your mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry-msg">Your Message</label>
+              <textarea id="inquiry-msg" class="form-control" placeholder="Write your questions or customized service requests here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">Send Message via WhatsApp</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Embedded Google Map -->
+      <div class="map-container animate-fade-in" style="animation-delay: 0.3s;">
+        <!-- Maps query targets: Laxman Nagar, Jail Road, Upnagar, Nashik Road, Nashik -->
+        <iframe 
+          title="Google Map Location of Spark Beauty Care Nashik"
+          src="https://maps.google.com/maps?q=Spark%20Beauty%20Care%20Yashobumi%20Soc%20Laxman%20Nagar%20Nashik&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo">SPARK <span>BEAUTY CARE</span></a>
+          <p>Your premier beauty destination in Nashik Road. We provide premium makeups, styling, and care therapies using international quality brands.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon js-config-insta" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon js-config-wa-link" target="_blank" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Bridal Packages</a></li>
+            <li><a href="services.html">Facial & Skin Care</a></li>
+            <li><a href="services.html">Haircuts & Coloring</a></li>
+            <li><a href="services.html">Manicure & Pedicure</a></li>
+            <li><a href="services.html">Waxing & Threading</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Address</p>
+              <span class="js-config-address" style="font-size: 0.85rem; line-height: 1.5; display: block;">Near Jail Road, Laxman Nagar, Nashik Road</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Phone / WhatsApp</p>
+              <a href="#" class="js-config-phone" style="font-size: 0.9rem; color: var(--primary-color);">+91 87938 23592</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.9V7h1.5v5.25l3.85 2.3-.66 1.33z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Opening Hours</p>
+              <span class="js-config-hours" style="font-size: 0.85rem;">10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spark Beauty Care. All Rights Reserved. Created with ❤️ in Nashik.</p>
+        <p style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+  
+  <!-- Inquiry form handler script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('inquiry-form');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById('inquiry-name').value.trim();
+          const phone = document.getElementById('inquiry-phone').value.trim();
+          const message = document.getElementById('inquiry-msg').value.trim();
+
+          const formattedMessage = `Hello Spark Beauty Care! I have an inquiry:
+- *Name:* ${name}
+- *Phone:* ${phone}
+- *Message:* ${message}`;
+
+          // SALON_CONFIG is defined in main.js
+          const waUrl = `https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(formattedMessage)}`;
+
+          // Reset the form
+          form.reset();
+
+          // Open WhatsApp link
+          window.open(waUrl, '_blank');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

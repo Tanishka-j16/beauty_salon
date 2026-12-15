@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services & Price List | Spark Beauty Care Nashik</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore Spark Beauty Care's premium salon services in Nashik Road. We offer haircuts, coloring, skin facials, bridal packages, waxing, and nail art at affordable prices.">
+  <meta name="keywords" content="beauty parlour Nashik Road price list, beauty salon Laxman Nagar Nashik services, bridal makeup packages Nashik, face facial cost Nashik Road">
+  <meta name="author" content="Spark Beauty Care">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    /* Tabs Layout */
+    .tabs-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 40px 0 50px 0;
+    }
+    
+    .tab-btn {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      border: 1px solid rgba(197, 168, 128, 0.2);
+      border-radius: var(--border-radius-xl);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .tab-btn:hover {
+      border-color: var(--accent-gold);
+      background-color: var(--bg-blush-light);
+    }
+    
+    .tab-btn.active {
+      background-color: var(--accent-gold);
+      color: var(--text-white);
+      border-color: var(--accent-gold);
+      box-shadow: var(--shadow-gold);
+    }
+    
+    /* Service Grid Layout */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+    
+    .service-card {
+      background-color: var(--bg-white);
+      border-radius: var(--border-radius-md);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(197, 168, 128, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: var(--primary-color);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .service-card:hover::before {
+      opacity: 1;
+    }
+    
+    .service-header-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 16px;
+    }
+    
+    .service-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    
+    .service-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-gold-hover);
+      white-space: nowrap;
+    }
+    
+    .service-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    
+    .service-footer-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(44, 37, 35, 0.05);
+      padding-top: 16px;
+      margin-top: auto;
+    }
+    
+    .service-duration {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .service-duration svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+    
+    @media (max-width: 576px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">SPARK</span>
+      </a>
+      
+      <!-- Toggle for mobile -->
+      <button class="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="booking.html">Book Appointment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-cta">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-page">
+    <div class="container">
+      <h1 class="animate-slide-up">Our Services & Price List</h1>
+      <p class="animate-fade-in" style="animation-delay: 0.2s;">Discover our curated beauty services, treatments, and packages designed to help you shine.</p>
+    </div>
+  </section>
+
+  <!-- Services Menu Section -->
+  <section class="section-padding" style="background-color: var(--secondary-color);">
+    <div class="container">
+      
+      <!-- Categories Filter Tabs -->
+      <div class="tabs-container">
+        <button class="tab-btn active" data-category="all">All Services</button>
+        <button class="tab-btn" data-category="hair">Hair Care</button>
+        <button class="tab-btn" data-category="facial">Facials & Skin</button>
+        <button class="tab-btn" data-category="makeup">Makeup Art</button>
+        <button class="tab-btn" data-category="waxing">Waxing & Threading</button>
+        <button class="tab-btn" data-category="nails">Nail Care</button>
+        <button class="tab-btn" data-category="bridal">Bridal Packages</button>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-grid">
+        
+        <!-- Hair Category -->
+        <div class="service-card" data-category="hair">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Hair Cut & Styling</h3>
+              <span class="service-price">₹350</span>
+            </div>
+            <p class="service-desc">Get a trendy or classic haircut from our stylists, complete with hair wash, conditioning, and professional blow-dry styling.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              45 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Hair Cut & Styling" data-price="₹350">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="hair">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">L'Oreal Hair Spa</h3>
+              <span class="service-price">₹700</span>
+            </div>
+            <p class="service-desc">Deep conditioning nourishing treatment to revive dry, damaged hair, reduce hair fall, and restore natural shine and smoothness.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              60 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="L'Oreal Hair Spa" data-price="₹700">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="hair">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Global Hair Color</h3>
+              <span class="service-price">₹1,800+</span>
+            </div>
+            <p class="service-desc">Premium ammonia-free global hair coloring or highlights. Rich, vibrant colors that protect and nourish your hair shaft.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              90+ mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Global Hair Color" data-price="₹1,800+">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="hair">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Pro-Keratin Treatment</h3>
+              <span class="service-price">₹3,500+</span>
+            </div>
+            <p class="service-desc">Protein-infused smoothing treatment that eliminates frizz, adds intense gloss, and straightens hair naturally. Lasts 3-4 months.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              120+ mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Pro-Keratin Treatment" data-price="₹3,500+">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Facials & Skin Care Category -->
+        <div class="service-card" data-category="facial">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">O3+ Bridal Glow Facial</h3>
+              <span class="service-price">₹1,500</span>
+            </div>
+            <p class="service-desc">Premium dermatologically tested brightening facial. Perfect for detanning, reducing pigmentation, and achieving a radiant glow.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              60 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="O3+ Bridal Glow Facial" data-price="₹1,500">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="facial">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Lotus Herbal Clean-Up</h3>
+              <span class="service-price">₹800</span>
+            </div>
+            <p class="service-desc">Organic herbal skincare clean-up. Ideal for sensitive or acne-prone skin, removes whiteheads, dirt, and excess oil.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              45 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Lotus Herbal Clean-Up" data-price="₹800">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="facial">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Hydrating Fruit Facial</h3>
+              <span class="service-price">₹600</span>
+            </div>
+            <p class="service-desc">Uses active fruit enzymes and vitamins to gently exfoliate, hydrate, and refresh dull skin, restoring a natural soft glow.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              50 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Hydrating Fruit Facial" data-price="₹600">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Makeup Category -->
+        <div class="service-card" data-category="makeup">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">HD Party Makeup</h3>
+              <span class="service-price">₹2,500</span>
+            </div>
+            <p class="service-desc">Stunning High Definition makeup for guest looks, sangeet, or baby showers. Includes professional hair setting and saree draping.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              90 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="HD Party Makeup" data-price="₹2,500">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="makeup">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Engagement Glam Makeup</h3>
+              <span class="service-price">₹4,500</span>
+            </div>
+            <p class="service-desc">Long-lasting camera-ready makeup with flawless contouring and highlight. Includes custom hairstyling, lashes, and outfit styling.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              120 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Engagement Glam Makeup" data-price="₹4,500">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Waxing & Threading Category -->
+        <div class="service-card" data-category="waxing">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Full Body Rica Waxing</h3>
+              <span class="service-price">₹1,200</span>
+            </div>
+            <p class="service-desc">Premium Italian Rica liposoluble wax for full body. Gentler on the skin, reduces redness, and slows down hair regrowth.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              90 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Full Body Rica Waxing" data-price="₹1,200">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="waxing">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Threading (Eyebrows & Lip)</h3>
+              <span class="service-price">₹80</span>
+            </div>
+            <p class="service-desc">Precise and clean hair removal threading to define your eyebrows and clear upper lip areas. Done with organic cotton thread.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              15 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Threading (Eyebrows & Lip)" data-price="₹80">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Nail Care Category -->
+        <div class="service-card" data-category="nails">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Gel Nail Extensions</h3>
+              <span class="service-price">₹1,200</span>
+            </div>
+            <p class="service-desc">Premium long gel nail extensions. Includes shape filing, cuticle care, custom gel colors, top shine coat, and simple nail art.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              90 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Gel Nail Extensions" data-price="₹1,200">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="nails">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Organic Spa Pedicure</h3>
+              <span class="service-price">₹500</span>
+            </div>
+            <p class="service-desc">A relaxing foot massage, sea-salt scrub, warm water soak, nail clipping, and premium organic herbal pack application.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              45 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Organic Spa Pedicure" data-price="₹500">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- Bridal Packages Category -->
+        <div class="service-card" data-category="bridal">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Premium HD Bridal Makeup</h3>
+              <span class="service-price">₹8,000</span>
+            </div>
+            <p class="service-desc">Professional HD bridal makeup. Includes styling, premium lashes, luxury hair buns, flower setting, dupatta draping, and jewelry styling.</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              150 mins
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Premium HD Bridal Makeup" data-price="₹8,000">Book via WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="service-card" data-category="bridal">
+          <div>
+            <div class="service-header-details">
+              <h3 class="service-title">Spark Royal Pre-Bridal Package</h3>
+              <span class="service-price">₹12,500</span>
+            </div>
+            <p class="service-desc">Ultimate pre-bridal pampering: HD Bridal Makeup, Glowing O3+ Facial, L'Oreal Hair Spa, Full Body Waxing (Rica), Spa Manicure, and Spa Pedicure. (Spread over 2 days)</p>
+          </div>
+          <div class="service-footer-details">
+            <span class="service-duration">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              2 Days
+            </span>
+            <a href="#" class="btn btn-whatsapp btn-sm js-service-book" data-service="Spark Royal Pre-Bridal Package" data-price="₹12,500">Book via WhatsApp</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo">SPARK <span>BEAUTY CARE</span></a>
+          <p>Your premier beauty destination in Nashik Road. We provide premium makeups, styling, and care therapies using international quality brands.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon js-config-insta" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon js-config-wa-link" target="_blank" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Bridal Packages</a></li>
+            <li><a href="services.html">Facial & Skin Care</a></li>
+            <li><a href="services.html">Haircuts & Coloring</a></li>
+            <li><a href="services.html">Manicure & Pedicure</a></li>
+            <li><a href="services.html">Waxing & Threading</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Address</p>
+              <span class="js-config-address" style="font-size: 0.85rem; line-height: 1.5; display: block;">Near Jail Road, Laxman Nagar, Nashik Road</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Phone / WhatsApp</p>
+              <a href="#" class="js-config-phone" style="font-size: 0.9rem; color: var(--primary-color);">+91 87938 23592</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.9V7h1.5v5.25l3.85 2.3-.66 1.33z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Opening Hours</p>
+              <span class="js-config-hours" style="font-size: 0.85rem;">10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spark Beauty Care. All Rights Reserved. Created with ❤️ in Nashik.</p>
+        <p style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+
+  <!-- Categorization filter logic script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          // Deactivate current active tab
+          document.querySelector('.tab-btn.active').classList.remove('active');
+          // Activate new tab
+          btn.classList.add('active');
+
+          const category = btn.getAttribute('data-category');
+
+          serviceCards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+
+            if (category === 'all' || cardCategory === category) {
+              card.style.display = 'flex';
+              // Add subtle fade-in animation
+              card.style.opacity = '0';
+              setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transition = 'opacity 0.4s ease';
+              }, 50);
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

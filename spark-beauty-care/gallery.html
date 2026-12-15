@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Spark Beauty Care Nashik</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="View beautiful makeups, haircuts, bridal styling, nail art, and facial treatments done by Spark Beauty Care in Nashik Road. Quality parlour work showcase.">
+  <meta name="keywords" content="beauty parlour gallery Nashik, salon photos Laxman Nagar, bridal makeup photos Nashik, nail art designs Nashik Road">
+  <meta name="author" content="Spark Beauty Care">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      background-color: #ebe5e3;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(44, 37, 35, 0.9) 0%, rgba(44, 37, 35, 0.4) 60%, rgba(44, 37, 35, 0) 100%);
+      padding: 24px;
+      color: var(--text-white);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    
+    .gallery-item:hover .gallery-item-info {
+      opacity: 1;
+    }
+    
+    .gallery-item-info h3 {
+      color: var(--text-white);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .gallery-item-info span {
+      font-size: 0.85rem;
+      color: #bcafac;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(44, 37, 35, 0.95);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .lightbox-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+    
+    .lightbox-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: var(--border-radius-sm);
+      box-shadow: var(--shadow-lg);
+      object-fit: contain;
+    }
+    
+    .lightbox-caption {
+      color: var(--text-white);
+      margin-top: 16px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      text-align: center;
+    }
+    
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: var(--text-white);
+      font-size: 2rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      transition: var(--transition);
+    }
+    
+    .lightbox-close:hover {
+      color: var(--primary-color);
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-white);
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      transition: var(--transition);
+    }
+    
+    .lightbox-nav:hover {
+      background: var(--primary-color);
+      color: var(--text-dark);
+    }
+    
+    .lightbox-prev {
+      left: -80px;
+    }
+    
+    .lightbox-next {
+      right: -80px;
+    }
+    
+    @media (max-width: 991px) {
+      .lightbox-prev {
+        left: 10px;
+        top: auto;
+        bottom: -70px;
+        transform: none;
+      }
+      .lightbox-next {
+        right: 10px;
+        top: auto;
+        bottom: -70px;
+        transform: none;
+      }
+      .lightbox-close {
+        top: -50px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">SPARK</span>
+      </a>
+      
+      <!-- Toggle for mobile -->
+      <button class="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book Appointment</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-cta">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-page">
+    <div class="container">
+      <h1 class="animate-slide-up">Our Work Gallery</h1>
+      <p class="animate-fade-in" style="animation-delay: 0.2s;">A showcase of our beauty enhancements, makeups, and luxurious salon transformations.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding" style="background-color: var(--secondary-color);">
+    <div class="container">
+      <div class="gallery-grid">
+        
+        <!-- Item 1 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/gallery/hair_styling.png" data-title="Professional Hair Styling" data-category="Hair Styling">
+          <img src="assets/gallery/hair_styling.png" alt="Hair Styling transformation details">
+          <div class="gallery-item-info">
+            <span>Hair Styling</span>
+            <h3>Trendy Hair Styling</h3>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/gallery/makeup_art.png" data-title="Sophisticated Party Makeup" data-category="Makeup Artistry" style="animation-delay: 0.1s;">
+          <img src="assets/gallery/makeup_art.png" alt="Party makeup close up details">
+          <div class="gallery-item-info">
+            <span>Makeup Artistry</span>
+            <h3>Party Glam Look</h3>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/gallery/bridal_makeup.png" data-title="Indian Bridal Makeup Package" data-category="Bridal Special" style="animation-delay: 0.2s;">
+          <img src="assets/gallery/bridal_makeup.png" alt="Bridal makeup styling details">
+          <div class="gallery-item-info">
+            <span>Bridal Special</span>
+            <h3>Royal Bridal Makeup</h3>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/gallery/skincare_facial.png" data-title="Rejuvenating Skin Facial Therapy" data-category="Skin Care" style="animation-delay: 0.3s;">
+          <img src="assets/gallery/skincare_facial.png" alt="Facial treatment session details">
+          <div class="gallery-item-info">
+            <span>Skin Care</span>
+            <h3>Hydrating Facial Therapy</h3>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/gallery/nail_extensions.png" data-title="Custom Gel Nail Art Design" data-category="Nail Care" style="animation-delay: 0.4s;">
+          <img src="assets/gallery/nail_extensions.png" alt="Gel nail extensions close up details">
+          <div class="gallery-item-info">
+            <span>Nail Care</span>
+            <h3>Gel Nail Extensions</h3>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item animate-fade-in" data-src="assets/hero-bg.png" data-title="Premium Salon Interior View" data-category="Salon Interior" style="animation-delay: 0.5s;">
+          <img src="assets/hero-bg.png" alt="Salon interior design layout details">
+          <div class="gallery-item-info">
+            <span>Salon Interior</span>
+            <h3>Spark Salon Space</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal DOM structure -->
+  <div id="lightbox" class="lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous Image">&#10094;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Lightbox View">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <button class="lightbox-nav lightbox-next" aria-label="Next Image">&#10095;</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo">SPARK <span>BEAUTY CARE</span></a>
+          <p>Your premier beauty destination in Nashik Road. We provide premium makeups, styling, and care therapies using international quality brands.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon js-config-insta" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon js-config-wa-link" target="_blank" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Bridal Packages</a></li>
+            <li><a href="services.html">Facial & Skin Care</a></li>
+            <li><a href="services.html">Haircuts & Coloring</a></li>
+            <li><a href="services.html">Manicure & Pedicure</a></li>
+            <li><a href="services.html">Waxing & Threading</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Address</p>
+              <span class="js-config-address" style="font-size: 0.85rem; line-height: 1.5; display: block;">Near Jail Road, Laxman Nagar, Nashik Road</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Phone / WhatsApp</p>
+              <a href="#" class="js-config-phone" style="font-size: 0.9rem; color: var(--primary-color);">+91 87938 23592</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.9V7h1.5v5.25l3.85 2.3-.66 1.33z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Opening Hours</p>
+              <span class="js-config-hours" style="font-size: 0.85rem;">10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spark Beauty Care. All Rights Reserved. Created with ❤️ in Nashik.</p>
+        <p style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+
+  <!-- Lightbox Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeBtn = document.querySelector('.lightbox-close');
+      const prevBtn = document.querySelector('.lightbox-prev');
+      const nextBtn = document.querySelector('.lightbox-next');
+      
+      let currentIndex = -1;
+      const imagesData = [];
+
+      // Collect data from DOM
+      galleryItems.forEach((item, index) => {
+        imagesData.push({
+          src: item.getAttribute('data-src'),
+          title: item.getAttribute('data-title'),
+          category: item.getAttribute('data-category')
+        });
+
+        item.addEventListener('click', () => {
+          openLightbox(index);
+        });
+      });
+
+      function openLightbox(index) {
+        currentIndex = index;
+        lightboxImg.src = imagesData[index].src;
+        lightboxCaption.textContent = `${imagesData[index].title} (${imagesData[index].category})`;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Lock page scroll
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = 'auto'; // Restore scroll
+      }
+
+      function showPrev() {
+        if (currentIndex > 0) {
+          openLightbox(currentIndex - 1);
+        } else {
+          openLightbox(imagesData.length - 1); // Loop to end
+        }
+      }
+
+      function showNext() {
+        if (currentIndex < imagesData.length - 1) {
+          openLightbox(currentIndex + 1);
+        } else {
+          openLightbox(0); // Loop to start
+        }
+      }
+
+      // Listeners
+      closeBtn.addEventListener('click', closeLightbox);
+      prevBtn.addEventListener('click', showPrev);
+      nextBtn.addEventListener('click', showNext);
+
+      // Close on clicking overlay dark area
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+
+      // Keyboard Controls
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showPrev();
+        if (e.key === 'ArrowRight') showNext();
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Spark Beauty Care Nashik</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Learn about Spark Beauty Care, Laxman Nagar, Nashik Road. Read our story, meet our expert beauty artists, and understand our commitment to quality & hygiene.">
+  <meta name="keywords" content="about beauty parlour Nashik, best salon Nashik Road Laxman Nagar, professional makeup artist Nashik Road">
+  <meta name="author" content="Spark Beauty Care">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: center;
+    }
+    
+    .story-img-frame {
+      position: relative;
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .story-img-frame::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      z-index: 2;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    
+    .story-content h2 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .story-content h2::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 2px;
+      background-color: var(--accent-gold);
+      margin-top: 12px;
+    }
+    
+    .story-content p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .values-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .value-box {
+      background-color: var(--bg-white);
+      padding: 30px;
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid var(--accent-gold);
+    }
+
+    .value-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .value-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    
+    @media (max-width: 991px) {
+      .about-story-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .story-img-frame {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">✨</span>
+        <span class="logo-text">SPARK</span>
+      </a>
+      
+      <!-- Toggle for mobile -->
+      <button class="nav-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="booking.html">Book Appointment</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-cta">
+        <a href="booking.html" class="btn btn-primary btn-sm btn-header-cta">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-page">
+    <div class="container">
+      <h1 class="animate-slide-up">About Spark Beauty Care</h1>
+      <p class="animate-fade-in" style="animation-delay: 0.2s;">Discover our history, our standards of excellence, and our passion for enhancing beauty.</p>
+    </div>
+  </section>      
+
+  <!-- Story Section -->
+  <section class="section-padding" style="background-color: var(--bg-white);">
+    <div class="container">
+      <div class="about-story-grid">
+        
+        <div class="story-img-frame animate-fade-in">
+          <img src="assets/hero-bg.png" alt="Spark Beauty Care Salon Interior Design View">
+        </div>
+
+        <div class="story-content animate-slide-up" style="animation-delay: 0.2s;">
+          <span style="color: var(--accent-gold); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; font-weight: 600; display: block; margin-bottom: 8px;">Our Heritage</span>
+          <h2>Crafting Confidence, One Visit at a Time</h2>
+          <p>
+            Spark Beauty Care was founded with a single mission: to create a sanctuary where women in Nashik Road can experience world-class beauty services in a warm, welcoming, and hygienic environment. Located conveniently in Laxman Nagar, Dada Bhau Nagar, near Jail Road, we are proud to be a trusted beauty destination.
+          </p>
+          <p>
+            We believe that beauty is not just about changing how you look, but about amplifying your natural grace and boosting your self-confidence. Whether you are stepping in for a quick clean-up, a complete hair styling makeover, or your lifetime bridal makeup, we dedicate our full attention to making your experience magical.
+          </p>
+          <p>
+            We choose only authentic international products and continuously update our skills to bring you the latest trends in HD makeup, skin therapies, hair color, and keratin care.
+          </p>
+        </div>
+
+      </div>
+      
+      <!-- Core Values -->
+      <div class="values-row">
+        
+        <div class="value-box animate-fade-in">
+          <h3>Customer First</h3>
+          <p>We believe in custom styling. We listen to your wishes and study your skin/hair type to suggest the absolute best beauty solution tailored specifically to you.</p>
+        </div>
+
+        <div class="value-box animate-fade-in" style="animation-delay: 0.1s;">
+          <h3>Rigorous Hygiene</h3>
+          <p>We maintain an immaculate salon space. Every comb, scissor, and makeup brush goes through clinical cleaning and sterilization before it touches your skin.</p>
+        </div>
+
+        <div class="value-box animate-fade-in" style="animation-delay: 0.2s;">
+          <h3>Premium Quality</h3>
+          <p>No compromises. We use authentic, top-grade beauty brands such as L'Oreal, O3+, and Rica to guarantee beautiful, long-lasting, and skin-safe results.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="section-padding" style="background-color: var(--bg-blush-light); text-align: center;">
+    <div class="container">
+      <h2 style="font-size: 2.2rem; margin-bottom: 16px; font-weight: 700;">Experience the Spark Difference</h2>
+      <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 36px auto; font-size: 1.05rem;">
+        Take a moment for yourself and book a slot today. Our expert stylists are ready to give you the perfect makeover.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+        <a href="booking.html" class="btn btn-primary">Schedule Now</a>
+        <a href="services.html" class="btn btn-secondary">Our Pricing Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo">SPARK <span>BEAUTY CARE</span></a>
+          <p>Your premier beauty destination in Nashik Road. We provide premium makeups, styling, and care therapies using international quality brands.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon js-config-insta" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon js-config-wa-link" target="_blank" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.517 2.266 2.27 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.488 1.449 5.412 1.451 5.474 0 9.925-4.437 9.929-9.899.002-2.646-1.02-5.133-2.879-6.996C17.25 1.849 14.773.824 12.14.824c-5.485 0-9.94 4.439-9.944 9.905-.002 2.01.527 3.977 1.536 5.706l-.988 3.606 3.731-.977zm11.168-7.834c-.301-.15-1.78-.879-2.056-.979-.275-.1-.475-.15-.675.15-.2.3-.775.979-.95 1.179-.175.2-.35.225-.65.075-3.037-1.516-5.138-2.62-7.182-6.13-.538-.922.538-.856 1.542-2.866.167-.333.083-.625-.042-.875-.125-.25-1.008-2.425-1.383-3.325-.365-.875-.736-.756-.979-.768-.208-.01-.446-.012-.684-.012-.238 0-.626.09-.953.446-.327.356-1.25 1.22-1.25 2.97 0 1.75 1.277 3.438 1.456 3.688.179.25 2.513 3.838 6.09 5.377 3.578 1.539 3.578 1.026 4.233.963.656-.063 2.112-.863 2.412-1.696.3-.833.3-1.546.21-1.696-.09-.15-.333-.25-.633-.4z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 class="footer-title">Our Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html">Bridal Packages</a></li>
+            <li><a href="services.html">Facial & Skin Care</a></li>
+            <li><a href="services.html">Haircuts & Coloring</a></li>
+            <li><a href="services.html">Manicure & Pedicure</a></li>
+            <li><a href="services.html">Waxing & Threading</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4 class="footer-title">Contact Us</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Address</p>
+              <span class="js-config-address" style="font-size: 0.85rem; line-height: 1.5; display: block;">Near Jail Road, Laxman Nagar, Nashik Road</span>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.045 15.045 0 0 1-6.59-6.59l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Phone / WhatsApp</p>
+              <a href="#" class="js-config-phone" style="font-size: 0.9rem; color: var(--primary-color);">+91 87938 23592</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.88L11 12.9V7h1.5v5.25l3.85 2.3-.66 1.33z"/></svg>
+            <div>
+              <p style="font-weight: 500; color: #fff; margin-bottom: 4px;">Opening Hours</p>
+              <span class="js-config-hours" style="font-size: 0.85rem;">10:00 AM – 8:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Spark Beauty Care. All Rights Reserved. Created with ❤️ in Nashik.</p>
+        <p style="display: flex; gap: 16px;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+
+</body>
+</html>
